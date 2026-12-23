@@ -34,7 +34,6 @@ const postcss: Loader = () => import('prettier/plugins/postcss');
 const html: Loader = () => import('prettier/plugins/html');
 const markdown: Loader = () => import('prettier/plugins/markdown');
 const yaml: Loader = () => import('prettier/plugins/yaml');
-const graphql: Loader = () => import('prettier/plugins/graphql');
 
 const prettierFor: Record<string, [parser: string, plugins: Loader[]]> = {
   JavaScript: ['babel', [babel, estree]],
@@ -49,7 +48,6 @@ const prettierFor: Record<string, [parser: string, plugins: Loader[]]> = {
   Vue: ['vue', [html, postcss, babel, typescript, estree]],
   Markdown: ['markdown', [markdown]],
   YAML: ['yaml', [yaml]],
-  GraphQL: ['graphql', [graphql]],
 };
 
 const sqlDialects: Record<string, 'sql' | 'mysql' | 'postgresql' | 'sqlite' | 'mariadb' | 'plsql' | 'transactsql'> = {

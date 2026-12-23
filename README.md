@@ -3,7 +3,7 @@
 A small, calm code editor for making clean pictures of code. Paste, look, save.
 
 - **Paste anywhere.** The language is detected, stray indentation is removed, and the code is coloured and framed.
-- **Tidy.** Full formatting for JavaScript, TypeScript, JSX, HTML, CSS, JSON, SQL, YAML, Markdown and GraphQL. Re-indenting for C, C++, C#, Java, Go, Rust, PHP, Kotlin, Swift, Scala and Dart. Spacing only for everything else.
+- **Tidy.** Full formatting for JavaScript, TypeScript, JSX, HTML, CSS, JSON, SQL, YAML and Markdown. Re-indenting for C, C++, C#, Java, Go, Rust, PHP, Kotlin, Swift, Scala and Dart. Spacing only for everything else.
 - **Save PNG or copy image**, at up to 4x. The picture always holds the whole snippet, even when it is wider than the screen.
 - **Focus view** hides everything but the code and its backdrop, for your own screenshots.
 - **Eight themes**, each with a matching backdrop, plus four fonts and controls for spacing, corners, wrapping and line numbers.
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-`npm test` runs the tests. `npm run build` writes a static site to `dist/` that any web host can serve.
+`npm test` runs the tests. `npm run build` writes a static site to `dist/` that any web host can serve. `npm run build:single` packs everything into `dist-single/index.html`, one file that works offline with a double-click.
 
 ## Shortcuts
 
