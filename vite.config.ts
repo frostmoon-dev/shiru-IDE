@@ -12,7 +12,7 @@ const singleFile: Plugin = {
     for (const [file, item] of Object.entries(bundle)) {
       if (item.type === 'chunk') {
         html = html.replace(/<script type="module"[^>]*src="[^"]*"[^>]*><\/script>/, '');
-        html = html.replace('</body>', () => `<script type="module">${item.code.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--')}</script>\n</body>`);
+        html = html.replace('</body>', () => `<script type="module">${item.code.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--').replace(/\uFFFD/g, '\\uFFFD')}</script>\n</body>`);
       } else if (file.endsWith('.css')) {
         // Every browser this runs in reads woff2, so the older copies are dropped.
         const css = String(item.source).replace(/,\s*url\(["']?data:font\/woff;[^)]*\)\s*format\(["']?woff["']?\)/g, '');
