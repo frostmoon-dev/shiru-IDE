@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shiru code studio</title>
+<meta name="claude:search" content="A small code editor for making clean pictures of code. Paste code and it is coloured, indented and framed in a window on a soft backdrop, then copied or saved as a PNG. Has tabs, a snippet library, line highlighting, eight themes and a focus view. Similar to Carbon or Ray.so, or a minimal IDE.">
+<meta name="description" content="Paste code, see it laid out cleanly, save it as an image.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191a1d'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='%23ef8a73' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header id="top">
+  <button id="toggle-library" class="icon" data-icon="library" aria-label="Snippets" title="Snippets"></button>
+  <h1>Shiru</h1>
+  <div id="tabs" role="tablist" aria-label="Open snippets"></div>
+  <button id="new" class="icon" data-icon="plus" aria-label="New snippet" title="New snippet (Alt+N)"></button>
+  <span class="gap"></span>
+  <button id="focus" class="icon" data-icon="focus" aria-label="Focus view" title="Focus view (Alt+Enter)"></button>
+  <button id="help" class="icon" data-icon="help" aria-label="Shortcuts" title="Shortcuts"></button>
+  <button id="toggle-style" class="icon" data-icon="style" aria-label="Style" title="Style"></button>
+  <claude-share></claude-share>
+</header>
+
+<aside id="library" aria-label="Snippets">
+  <input id="find" type="search" placeholder="Search snippets" aria-label="Search snippets" autocomplete="off">
+  <ul id="list"></ul>
+  <footer>
+    <p>Saved in this browser only.</p>
+    <button id="backup" class="quiet">Back up</button>
+    <button id="restore" class="quiet">Restore</button>
+    <input id="restore-file" type="file" accept=".json,application/json" hidden>
+  </footer>
+</aside>
+
+<main id="stage">
+  <div id="board">
+    <canvas id="backdrop" aria-hidden="true"></canvas>
+    <div id="window">
+      <div id="bar"><i></i><i></i><i></i><input id="name" aria-label="File name" spellcheck="false" autocomplete="off"></div>
+      <div id="code"></div>
+    </div>
+  </div>
+</main>
+
+<aside id="style" aria-label="Style"></aside>
+
+<div id="dock">
+  <select id="lang" aria-label="Language"></select>
+  <button id="tidy" data-icon="tidy" title="Tidy the layout (Alt+Shift+F)">Tidy</button>
+  <button id="mark" data-icon="mark" title="Highlight the selected lines (Alt+H)">Highlight</button>
+  <button id="copy-code" data-icon="copy" title="Copy the code as text">Copy code</button>
+  <span id="stats"></span>
+  <button id="copy-image" data-icon="image" title="Copy as an image (Ctrl/Cmd+Enter)">Copy image</button>
+  <button id="save-image" class="primary" data-icon="save" title="Save as a PNG (Ctrl/Cmd+S)">Save PNG</button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="preview" aria-label="Your image">
+  <h2>Your image</h2>
+  <p>Right-click or press and hold the picture to copy or save it.</p>
+  <div><img alt="Your code as an image"></div>
+  <form method="dialog"><button class="primary">Done</button></form>
+</dialog>
+
+<dialog id="shortcuts" aria-label="Shortcuts">
+  <h2>Shortcuts</h2>
+  <dl></dl>
+  <form method="dialog"><button class="primary">Done</button></form>
+</dialog>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
